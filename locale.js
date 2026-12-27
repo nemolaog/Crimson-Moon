@@ -222,6 +222,7 @@ The boy buys bread and gives you the larger piece.|Every household catches the l
  '途径图鉴':'Pathways','档案':'Archive','玩法':'Guide','关闭':'Close','初入非凡世界':'How to play',
  '绯月纪行 · 诡秘人生模拟器':'Crimson Moon · Beyonder Life Simulator',
  '诡秘之主　/　非凡人生模拟器':'Lord of Mysteries · A Beyonder Life',
+ '隐私政策':'Privacy',
  '第五纪　✧　诡秘之主 · 非官方同人模拟器':'Fifth Epoch · An unofficial Lord of Mysteries fan game',
  '本地自动存档　/　离线可玩':'Local autosave · Play offline',
  '出身 · 18 岁':'Background · Age 18','点击更换　/　22 条':'Change · 22 paths',
