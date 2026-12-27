@@ -17,9 +17,10 @@
   if(user?.id!==next?.id){
    stop();closeBox();save()
    loadSlot(next?.id)
+   moonCloud.attach(next?.id)
    draft={name:pick(names),origin:0,path:0,city:1}
    render()
-  }
+  }else if(next)moonCloud.sync()
   user=next
   account.hidden=false
   account.textContent=user?'我的账号':'登录'
@@ -47,7 +48,7 @@
   return script
  }
  async function login(){
-  modal('登录绯月纪行','<p>登录后切换到你的独立本机存档。游客进度保留，退出后可继续游玩。</p><div id="googleButton">正在连接 Google…</div><small>仅在此浏览器保存进度，不会上传游戏存档。登录状态保留七天。</small>')
+  modal('登录绯月纪行','<p>登录后自动同步当前人生和历史记录。游客进度单独保留在本机。</p><div id="googleButton">正在连接 Google…</div><small>登录状态保留七天。使用同一账号可在其他设备继续。</small>')
   const box=$('#googleButton')
   try{
    const [{clientId,nonce}]=await Promise.all([request('start'),loadGoogle()])
@@ -69,10 +70,17 @@
    if(enabled)return login()
    return modal('游客模式','<p>登录服务尚未配置或暂时不可用。你可以继续游玩，进度将保存在当前浏览器。</p>')
   }
-  modal('我的账号','<h3 id="playerName"></h3><p>当前使用 Google 账号的本机存档。退出登录后将切回游客进度。</p><small>当前设备的其他使用者仍可访问浏览器中的本地数据。</small><button class="choice" id="signOut">退出登录</button>')
+  modal('我的账号','<h3 id="playerName"></h3><p id="syncLine"></p><small>切换设备前请确认云端已同步。退出登录后将切回游客进度。</small><button class="choice" id="syncNow">立即同步</button><button class="choice" id="signOut">退出登录</button>')
+  $('#syncLine').textContent=$('#status').textContent
+  $('#syncNow').onclick=()=>moonCloud.sync(true)
   $('#playerName').textContent=user.name
   const out=$('#signOut')
   out.onclick=async()=>{
+   if(moonCloud.pending()){
+    await moonCloud.sync(true)
+    if(!out.isConnected)return
+    if(moonCloud.pending()&&!confirm(locale.english?'Not synced. Sign out anyway?':'尚未同步，仍然退出登录？'))return
+   }
    version++;out.disabled=true
    try{
     await request('logout')

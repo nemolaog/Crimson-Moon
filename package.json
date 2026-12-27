@@ -1,11 +1,12 @@
 {
   "dependencies": {
+    "@vercel/blob": "3.0.1",
     "jose": "6.3.1"
   },
   "type": "module",
   "scripts": {
     "build": "node build.cjs",
-    "test": "node auth.test.mjs && node locale.test.cjs && node test.cjs"
+    "test": "node auth.test.mjs && node cloud.test.mjs && node locale.test.cjs && node test.cjs"
   },
   "private": true
 }

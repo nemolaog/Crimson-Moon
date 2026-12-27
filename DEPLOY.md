@@ -31,7 +31,9 @@ node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'
 
 ## 4. 存档边界
 
-Google 登录仅验证身份。游戏进度仍存在当前浏览器、当前站点的 localStorage，按账号区分。登录和退出不会迁移游客档案。更换设备、浏览器、域名或从本地文件切换到线上，都不会带入原来的进度。退出不会清除本机存档。清除站点数据会丢失该站点本机进度。
+在项目 Storage 中创建 Private Vercel Blob，连接 Production 并保留默认 BLOB_STORE_ID，使用 Vercel OIDC，无需永久读写令牌。重新部署后登录，检查页脚的同步状态。保留现有存储连接，更换存储需要迁移数据。
+
+账号进度和最近 30 份记录会同步至私有存储，游客存档仅保存在浏览器。旧版账号存档首次登录时自动迁移，冲突由玩家选择。退出不会清除本机副本。云端只保留最新版本。
 
 直接打开本地 `index.html` 仍可离线游戏。运行 `npm ci`、`npm test`、`npm run build` 可以复查本地测试与构建。
 

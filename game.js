@@ -9,7 +9,10 @@ function loadSlot(id){
 }
 loadSlot()
 const P=()=>paths[game?.path??draft.path],city=()=>cities[game?.city??draft.city],time=()=>1352+Math.floor(game.turn/4)+' 年 · '+seasons[game.turn%4],stage=()=>9-game.seq
-function save(){try{localStorage.setItem(key,JSON.stringify({game,records}))}catch{$('#status').textContent='浏览器未允许保存 · 仅本次有效'}}
+function save(){
+ if(key!==guestKey&&typeof moonCloud!=='undefined'&&moonCloud.changed())return
+ try{localStorage.setItem(key,JSON.stringify({game,records}))}catch{$('#status').textContent='浏览器未允许保存 · 仅本次有效'}
+}
 function modal(title,html,wide=false){if(automatic)pauseSim('已暂停');let d=$('dialog');d.className=wide?'wide':'';$('#heading').textContent=title;$('#box').innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0}
 function closeBox(){$('dialog').close()}
 function button(label,action,hint='',disabled=false,cls='choice'){return '<button class="'+cls+'" onclick="'+esc(action)+'" '+(disabled?'disabled':'')+'>'+label+(hint?'<small>'+hint+'</small>':'')+'</button>'}
